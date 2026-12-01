@@ -3,6 +3,7 @@
 namespace Fize\View\Handler;
 
 use Fize\View\ViewHandler;
+use Throwable;
 
 /**
  * PHP
@@ -18,7 +19,7 @@ class PHP implements ViewHandler
     /**
      * @var array 变量
      */
-    private $assigns;
+    private $assigns = [];
 
     /**
      * 初始化模板
@@ -60,14 +61,17 @@ class PHP implements ViewHandler
      */
     public function render(string $path, array $assigns = []): string
     {
-        if ($assigns) {
-            foreach ($assigns as $name => $value) {
-                $this->assign($name, $value);
-            }
+        $this->assigns = array_replace($this->assigns, $assigns);
+        $templateFile = $this->config['view'] . '/' . $path . '.' . $this->config['suffix'];
+        unset($path, $assigns);
+        extract($this->assigns, EXTR_SKIP);
+        ob_start();
+        try {
+            require $templateFile;
+            return ob_get_clean();
+        } catch (Throwable $exception) {
+            ob_end_clean();
+            throw $exception;
         }
-        extract($this->assigns);
-        $full_path = $this->config['view'] . '/' . $path . '.' . $this->config['suffix'];
-        require_once $full_path;
-        return ob_get_clean();
     }
 }
