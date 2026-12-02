@@ -2,7 +2,7 @@
 
 require_once "../../../vendor/autoload.php";
 
-use Fize\View\View;
+use Fize\View\ViewSingleton;
 
 $config = [
     'view'  => '../view',
@@ -10,8 +10,8 @@ $config = [
     'debug' => true
 ];
 
-new View('Twig', $config);
+new ViewSingleton('Twig', $config);
 
 $assigns = ['data' => ['name' => 'evai', 'mobile' => 12345678910]];
 
-echo View::render('index', $assigns);
+echo ViewSingleton::render('index', $assigns);

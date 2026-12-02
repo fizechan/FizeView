@@ -2,7 +2,7 @@
 
 require_once "../../../vendor/autoload.php";
 
-use Fize\View\View;
+use Fize\View\ViewSingleton;
 
 $config = [
     'cache_dir'    => '../runtime/cache/',
@@ -12,12 +12,12 @@ $config = [
     'template_dir' => ['../view/'],
     'suffix'       => 'tpl'
 ];
-$view = new View('Smarty', $config);
+$view = new ViewSingleton('Smarty', $config);
 
 /**
  * @var $engine Smarty
  */
-$engine = View::engine();
+$engine = ViewSingleton::engine();
 $engine->assign("Name", "Fred Irving Johnathan Bradley Peppergill", true);
 $view->assign("FirstName", ["John", "Mary", "James", "Henry"]);
 $view->assign("LastName", ["Doe", "Smith", "Johnson", "Case"]);
@@ -41,4 +41,4 @@ $view->assign("option_values", ["NY", "NE", "KS", "IA", "OK", "TX"]);
 $view->assign("option_output", ["New York", "Nebraska", "Kansas", "Iowa", "Oklahoma", "Texas"]);
 $view->assign("option_selected", "NE");
 
-echo View::render('index');
+echo ViewSingleton::render('index');

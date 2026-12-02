@@ -2,16 +2,16 @@
 
 require_once "../../../vendor/autoload.php";
 
-use Fize\View\View;
+use Fize\View\ViewSingleton;
 
 $config = [
     'view'   => '../view/',
     'cache'  => '../runtime/',
     'suffix' => 'tpl'
 ];
-new View('Latte', $config);
+new ViewSingleton('Latte', $config);
 
-View::assign('title', '这是标题！~');
+ViewSingleton::assign('title', '这是标题！~');
 
 $list = [
     [
@@ -30,7 +30,7 @@ $list = [
         'content' => '厉害了厉害了！~3'
     ]
 ];
-View::assign('list', $list);
+ViewSingleton::assign('list', $list);
 
 $news = [
     [
@@ -42,6 +42,6 @@ $news = [
         'title' => '厉害了我的国5'
     ]
 ];
-View::assign('news', $news);
+ViewSingleton::assign('news', $news);
 
-echo View::render('index');
+echo ViewSingleton::render('index');

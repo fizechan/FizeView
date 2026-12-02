@@ -1,7 +1,7 @@
 <?php
 
 
-use Fize\View\View;
+use Fize\View\ViewSingleton;
 use PHPUnit\Framework\TestCase;
 
 class TestView extends TestCase

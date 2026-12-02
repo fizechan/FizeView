@@ -2,13 +2,13 @@
 
 require_once "../../../vendor/autoload.php";
 
-use Fize\View\View;
+use Fize\View\ViewSingleton;
 
 $config = [
     'view'   => '../view',
     'suffix' => 'tpl'
 ];
 
-new View('PHP', $config);
-View::assign('name', '陈峰展');
-echo View::render('index');
+new ViewSingleton('PHP', $config);
+ViewSingleton::assign('name', '陈峰展');
+echo ViewSingleton::render('index');
