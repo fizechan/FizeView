@@ -84,11 +84,11 @@ class ViewSingleton
 
     /**
      * 返回渲染内容
-     * @param string|null $path    模板文件路径
      * @param array       $assigns 指定变量赋值
+     * @param string|null $path    模板文件路径
      * @return string
      */
-    public static function render(?string $path = null, array $assigns = []): string
+    public static function render(array $assigns = [], ?string $path = null): string
     {
         if ($path) {
             self::path($path);
